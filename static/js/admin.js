@@ -1,4 +1,5 @@
 (function(){
+  if(location.search.indexOf('t=')>-1)history.replaceState(null,'',location.pathname);
   var listEl=document.getElementById('admin-list');
   var filter=document.getElementById('status-filter');
   if(!listEl&&!document.getElementById('admin-roles-list'))return;
@@ -128,12 +129,13 @@
       });
     });
   }
-  if(rolesEl){
+  function loadRoles(){
+    if(!rolesEl)return;
     fetch('https://disc-tools.de/api/jobs/roles',{cache:'no-store'})
       .then(function(r){return r.json();})
       .then(function(d){renderRoles(d.roles||[]);})
       .catch(function(){rolesEl.innerHTML='';rolesEl.appendChild(el('p','application-meta','Could not load roles.'));});
   }
   if(filter)filter.addEventListener('change',load);
-  load();
+  load();loadRoles();
 })();

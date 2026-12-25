@@ -12,10 +12,10 @@ fetch('https://disc-tools.de/api/auth/me',{credentials:'include'}).then(r=>r.jso
  btn.querySelector('span').textContent=u.global_name||u.username;
  btn.title='Logged in as @'+u.username;
  const menu=document.createElement('div');menu.className='user-dropdown';menu.setAttribute('role','menu');menu.hidden=true;
- const apps=document.createElement('a');apps.href='/applications/';apps.textContent='My applications';apps.setAttribute('role','menuitem');
+ const apps=document.createElement('a');apps.href='https://disc-tools.de/api/jobs/applications/enter';apps.textContent='My applications';apps.setAttribute('role','menuitem');
  const out=document.createElement('button');out.type='button';out.textContent='Log out';out.setAttribute('role','menuitem');
  menu.appendChild(apps);
- const teamLink=document.createElement('a');teamLink.href='/admin/';teamLink.textContent='Team: applications';teamLink.setAttribute('role','menuitem');teamLink.hidden=true;menu.appendChild(teamLink);
+ const teamLink=document.createElement('a');teamLink.href='https://disc-tools.de/api/jobs/admin/enter';teamLink.textContent='Team: applications';teamLink.setAttribute('role','menuitem');teamLink.hidden=true;menu.appendChild(teamLink);
  fetch('https://disc-tools.de/api/jobs/admin/me',{credentials:'include'}).then(r=>r.json()).then(x=>{if(x.team)teamLink.hidden=false;}).catch(()=>{});
  menu.appendChild(out);wrap.appendChild(menu);
  function setOpen(open){menu.hidden=!open;btn.setAttribute('aria-expanded',String(open));wrap.classList.toggle('open',open);}
@@ -27,7 +27,7 @@ fetch('https://disc-tools.de/api/auth/me',{credentials:'include'}).then(r=>r.jso
   out.disabled=true;out.textContent='Logging out…';
   fetch('https://disc-tools.de/api/auth/logout',{method:'POST',credentials:'include'})
    .catch(()=>{})
-   .then(()=>{location.href='/';});
+   .then(()=>{location.href='/logout';});
  });
  document.querySelectorAll('input[name=username],#username').forEach(i=>{if(!i.value){i.value=u.username;i.dispatchEvent(new Event('input',{bubbles:true}))}});
  document.querySelectorAll('input[name=user_id],input[name=userid],#user-id,#userid').forEach(i=>{if(!i.value){i.value=u.id;i.dispatchEvent(new Event('input',{bubbles:true}))}});

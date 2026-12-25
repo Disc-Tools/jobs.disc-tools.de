@@ -1,4 +1,5 @@
 (function(){
+  if(location.search.indexOf('t=')>-1)history.replaceState(null,'',location.pathname);
   var listEl=document.getElementById('applications-list');
   var emptyEl=document.getElementById('applications-empty');
   if(!listEl||!emptyEl)return;
