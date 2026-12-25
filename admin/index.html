@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Team · Applications · Disc-Tools Jobs</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css?v=14">
+</head>
+<body>
+<header>
+  <div class="container nav">
+    <a class="brand" href="../"><img src="../logo.svg" alt="">Disc-Tools <small>Jobs</small></a>
+    <nav class="nav-links"><a href="../#roles">Open roles</a><a href="/applications/">My applications</a></nav>
+    <a id="login-btn" class="button button-primary" href="https://disc-tools.de/api/auth/login?redirect=https%3A%2F%2Fjobs.disc-tools.de%2Fadmin%2F">Log In</a>
+  </div>
+</header>
+<main class="container admin-main">
+  <nav class="admin-tabs"><a class="active" href="/admin/">Applications</a><a href="/admin/roles/">Roles</a></nav>
+  <div class="admin-head">
+    <div>
+      <h1>Applications</h1>
+      <p>Team only. Status, Interview date and note are shown to the applicant.</p>
+    </div>
+    <label class="admin-filter">Status
+      <select id="status-filter">
+        <option value="">All</option>
+        <option value="pending">Pending</option>
+        <option value="review">In review</option>
+        <option value="interview">Interview</option>
+        <option value="accepted">Accepted</option>
+        <option value="rejected">Rejected</option>
+      </select>
+    </label>
+  </div>
+  <div id="admin-list"><p class="application-meta">Loading…</p></div>
+</main>
+<script src="../static/js/snow.js" defer></script>
+<script src="/static/js/header-pill.js?v=1" defer></script>
+<script src="/static/js/admin.js?v=5" defer></script>
+<script src="/static/js/auth-state.js?v=3" defer></script>
+</body>
+</html>

@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My applications · Disc-Tools Jobs</title>
+<meta name="description" content="Your Disc-Tools volunteer applications, status and interview dates.">
+<link rel="icon" href="../logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css?v=13">
+</head>
+<body>
+<header>
+  <div class="container nav">
+    <a class="brand" href="../"><img src="../logo.svg" alt="">Disc-Tools <small>Jobs</small></a>
+    <nav class="nav-links">
+      <a href="../#roles">Open roles</a><a href="../#how">How it works</a><a href="../#perks">Perks</a><a href="../#faq">FAQ</a>
+    </nav>
+    <a id="login-btn" class="button button-primary" href="https://disc-tools.de/api/auth/login?redirect=https%3A%2F%2Fjobs.disc-tools.de%2Fapplications%2F">Log In</a>
+  </div>
+</header>
+<div class="voluntary"><b>Voluntary &amp; unpaid.</b> All roles are volunteer roles — no salary, no contract of employment.</div>
+<main class="container admin-main">
+  <div class="admin-head"><div><h1>My applications</h1><p>Your submitted applications with live status from the team. If you are invited to an interview, the date shows up here.</p></div></div>
+  <section style="border-top:0;padding:0">
+    <div id="applications-list"></div>
+    <div id="applications-empty" hidden>
+      <p style="color:var(--muted);margin:0 0 20px">No applications yet. Pick a role, fill in the template, and submit it — it will show up here with its status.</p>
+      <a class="button button-primary" href="../#roles">See open roles</a>
+    </div>
+  </section>
+</main>
+<script src="../static/js/snow.js" defer></script>
+<script src="/static/js/header-pill.js?v=1" defer></script>
+<script src="/static/js/applications.js?v=3" defer></script>
+<script src="/static/js/auth-state.js?v=3" defer></script>
+</body>
+</html>
